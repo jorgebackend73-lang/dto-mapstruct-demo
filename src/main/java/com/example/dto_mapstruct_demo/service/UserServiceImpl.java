@@ -1,6 +1,6 @@
 package com.example.dto_mapstruct_demo.service;
 
-import java.time.format.DateTimeFormatter;
+// import java.time.format.DateTimeFormatter;
 
 import org.springframework.stereotype.Service;
 
@@ -17,6 +17,9 @@ public class UserServiceImpl implements UserService {
 
     private final UserDao userDao;
 
+    // preparamos para que se inyecte de forma automatica como dependencia por el constructor de DTO
+    private final UserMapper userMapper;
+
     @Override
     public UserResponse getUserById(long id) {
 
@@ -30,11 +33,15 @@ public class UserServiceImpl implements UserService {
         // al record userResponse le pasamos los datos recogidos de nuestra entidad 
         // la fecha va especialmente bonita y formateada
         // con toda esa información hemos rellenado un DTO
-        userResponse = new UserResponse(
-                user.getId(),
-                user.getUsername(),
-                user.getPassword(),
-                DateTimeFormatter.ISO_LOCAL_DATE.format(user.getDateOfBirth()));
+        // userResponse = new UserResponse(
+        //         user.getId(),
+        //         user.getUsername(),
+        //         user.getPassword(),
+        //         DateTimeFormatter.ISO_LOCAL_DATE.format(user.getDateOfBirth()));
+        // Forma manual comentada ^^
+
+        // ahora todo lo hace de forma auto el mapstruct que ponemos a continuación:
+        userResponse = userMapper.mapUserToUserResponse(user);
 
         return userResponse;
     }
