@@ -1,6 +1,7 @@
 package com.example.dto_mapstruct_demo.service;
 
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 import com.example.dto_mapstruct_demo.dto.UserResponse;
 import com.example.dto_mapstruct_demo.entity.User;
@@ -12,6 +13,8 @@ public interface UserMapper {
 
     // Método para mappear al UserResponse que es lo que nos devolverá desde el User
     // que le pasemos.
+    @Mapping(target = "name", source = "username") // replace with the actual 
+    @Mapping(target = "dob", source = "dateOfBirth")
     UserResponse mapUserToUserResponse(User user);
 
 }
