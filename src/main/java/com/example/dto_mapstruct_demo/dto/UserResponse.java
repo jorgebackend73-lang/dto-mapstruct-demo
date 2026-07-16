@@ -9,5 +9,10 @@ public record UserResponse(
 long id,
 String name,
 String password,
-String dob //Date Of Birth
+String dob, //Date Of Birth
+String status,
+// A continuación se agregan cambios para mapear la entidad Contact de forma auto
+
+String mob,
+String emailId
 ) {}
