@@ -2,6 +2,7 @@ package com.example.dto_mapstruct_demo.service;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.Named;
 
 import com.example.dto_mapstruct_demo.dto.UserResponse;
 import com.example.dto_mapstruct_demo.entity.Contact;
@@ -52,9 +53,15 @@ public interface UserMapper {
     @Mapping(target = "password", ignore = true)
     @Mapping(source = "user.dateOfBirth", target = "dob")
     @Mapping(source = "user.status", target = "status", defaultValue = "INACTIVE")
-    @Mapping(source = "contact.mobileNumber", target = "mob")
+    @Mapping(source = "contact.mobileNumber", target = "mob", qualifiedByName = "maskPhone")
     @Mapping(source = "contact.email", target = "emailId")
     UserResponse mapUserAndContactToUserResponse(User user, Contact contact);
+
+    @Named("maskPhone")    
+    static String getPhoneNumber(String phone) {
+
+            return phone.replaceAll("\\d(?=\\d{3})", "*");
+        }
 
     // Método para mappear al UserResponse que es lo que nos devolverá desde el User
     // que le pasemos. Esto era para la forma manual.
